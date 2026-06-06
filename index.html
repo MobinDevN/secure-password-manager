@@ -1,0 +1,133 @@
+<!doctype html>
+<html>
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link href="/src/style.css" rel="stylesheet">
+  <title>PassBox</title>
+</head>
+
+<body class="bg-slate-300 dark:bg-slate-900 font-modam relative vh md:w-100 mx-auto">
+
+  <div id="errorBox" class="hidden mb-4 p-3 rounded-b bg-red-300 text-red-600 text-sm z-50 absolute w-full"></div>
+
+  <section class="md:dark:bg-slate-950 md:bg-slate-200 vh">
+    <section class="md:w-100 mx-auto bg-slate-400 dark:bg-slate-800 p-4 flex justify-between items-center rounded-b-xl">
+      <h1 class="text-black dark:text-white font-bold text-xl">PassBox</h1>
+
+      <div class="space-x-2">
+        <button id="lockBtn">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5"
+            stroke="currentColor" class="w-6 h-6 text-slate-800 dark:text-slate-400 font-bold" width="24" height="24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M16.5 10.5V7.5a4.5 4.5 0 10-9 0v3m-.75 0h10.5
+           a.75.75 0 01.75.75v8.25a.75.75 0 01-.75.75H6
+           a.75.75 0 01-.75-.75v-8.25a.75.75 0 01.75-.75z" />
+          </svg>
+        </button>
+
+        <button id="theme-toggle">
+          <svg class="w-6 h-6 text-slate-800 dark:text-slate-400" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"
+            width="24" height="24" fill="none" viewBox="0 0 24 24">
+            <path stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M12 21a9 9 0 0 1-.5-17.986V3c-.354.966-.5 1.911-.5 3a9 9 0 0 0 9 9c.239 0 .254.018.488 0A9.004 9.004 0 0 1 12 21Z" />
+          </svg>
+        </button>
+      </div>
+
+    </section>
+
+    <div class="text-slate-800 dark:text-white text-center mt-5">
+      <p>Save Your Password!</p>
+    </div>
+
+    <section class="w-90 md:w-100 mx-auto p-4">
+      <div class="bg-slate-400 dark:bg-slate-800 h-10 rounded-xl flex items-center p-2">
+        <svg class="w-5 h-5 text-slate-800 dark:text-white mr-2" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"
+          fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input id="searchInput" type="text" class="text-slate-800 dark:text-white outline-0 w-full"
+          placeholder="Search...">
+      </div>
+
+      <div id="passwordList" class="bg-slate-400 dark:bg-slate-800 rounded-2xl p-2 mt-5 flex flex-col gap-2">
+        <div class="text-center py-4 text-sm opacity-70 text-slate-800 dark:text-slate-400">
+          No passwords saved yet. Add your first one!
+        </div>
+      </div>
+    </section>
+
+    <div id="add-btn"
+      class="bg-slate-400 dark:bg-slate-800 dark:text-white border-slate-800 dark:border-slate-400 border-2  w-12 h-12 mx-auto p-2 flex justify-center absolute bottom-6 right-6 rounded-full flex items-center justify-center">
+      <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" viewBox="0 0 24 24" fill="none"
+        stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <line x1="12" y1="5" x2="12" y2="19"></line>
+        <line x1="5" y1="12" x2="19" y2="12"></line>
+      </svg>
+      <div>
+  </section>
+
+
+  <div id="setupModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center backdrop-blur-xs">
+
+    <div class="bg-slate-300 dark:bg-slate-800 dark:text-slate-300 text-slate-800 p-6 rounded-lg w-80">
+
+      <h2 class="text-lg mb-4">Set Master Password</h2>
+
+      <input id="masterPasswordInput" type="password" placeholder="Master password"
+        class="border w-full p-2 rounded mb-4 outline-0" autocomplete="off">
+
+      <button id="saveMasterPassword" class="bg-indigo-500 text-white px-4 py-2 rounded w-full">
+        Save
+      </button>
+
+    </div>
+
+  </div>
+
+  <div id="addPasswordModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center backdrop-blur-xs">
+
+    <div class="bg-slate-300 dark:bg-slate-800 p-6 rounded-lg w-80 dark:text-slate-300 text-slate-800">
+
+      <h2 class="text-lg mb-4">Add Password</h2>
+
+      <input id="account" placeholder="Account" class="border w-full p-2 rounded mb-2 outline-0" autocomplete="off">
+
+      <input id="username" placeholder="Username" class="border w-full p-2 rounded mb-2 outline-0" autocomplete="off">
+
+      <input id="password" type="password" placeholder="Password" class="border w-full p-2 rounded mb-4 outline-0"
+        autocomplete="off">
+
+      <button id="savePassword" class="bg-indigo-500 text-white px-4 py-2 rounded w-full">
+        Save
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <div id="unlockModal" class="hidden fixed inset-0 bg-black/40 flex items-center justify-center backdrop-blur-xs">
+
+    <div class="bg-slate-300 dark:bg-slate-800 p-6 rounded-lg w-80 dark:text-slate-300 text-slate-800 space-y-4">
+
+      <h2 class="font-semibold text-lg">Unlock Vault</h2>
+
+      <input id="unlockPassword" type="password" placeholder="Master password"
+        class="border p-2 w-full rounded outline-0" autocomplete="off" />
+
+      <button id="unlockBtn" class="bg-indigo-600 text-white w-full p-2 rounded">
+        Unlock
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <script src="src/js/main.js"></script>
+</body>
+
+</html>

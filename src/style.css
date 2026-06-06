@@ -1,0 +1,17 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+@font-face {
+  font-family: "modam";
+  src: url("../src/fonts/Modam-Regular.ttf");
+}
+
+@theme {
+  --font-modam: "modam";
+}
+
+:root {
+  --vh: 100%;
+}
+.vh {
+  height: calc(var(--vh) * 100);
+}
